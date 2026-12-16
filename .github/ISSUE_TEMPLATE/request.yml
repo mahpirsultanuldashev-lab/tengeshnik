@@ -1,0 +1,21 @@
+name: Обращение Tenge
+description: Ошибка, предложение или вопрос
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Тип
+      options: [Ошибка, Предложение, Вопрос]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Версия Tenge и Android
+  - type: textarea
+    id: description
+    attributes:
+      label: Что произошло и чего ожидали
+      description: Не указывайте личные данные.
+    validations:
+      required: true

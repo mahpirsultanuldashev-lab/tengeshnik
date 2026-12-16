@@ -1,0 +1,68 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <ImageView android:layout_width="42dp" android:layout_height="42dp" android:padding="7dp"
+                android:src="@drawable/tenge" android:background="@drawable/mark" android:importantForAccessibility="no"/>
+            <TextView style="@style/Code" android:text="@string/app_name" android:textSize="25sp"
+                android:layout_marginStart="12dp" android:textStyle="bold"/>
+            <TextView style="@style/Label" android:text="@string/title" android:gravity="end"
+                android:layout_width="0dp" android:layout_weight="1"/>
+        </LinearLayout>
+
+        <TextView style="@style/Label" android:layout_marginTop="14dp" android:text="@string/currency"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+            <Button android:id="@+id/usd" style="@style/Choice" android:text="@string/usd"/>
+            <Button android:id="@+id/eur" style="@style/Choice" android:layout_marginHorizontal="8dp" android:text="@string/eur"/>
+            <Button android:id="@+id/rub" style="@style/Choice" android:text="@string/rub"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:orientation="vertical"
+            android:background="@drawable/surface" android:padding="20dp">
+            <TextView style="@style/Label" android:text="@string/enter" android:labelFor="@id/amount"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <EditText android:id="@+id/amount" android:layout_width="0dp" android:layout_weight="1"
+                    android:layout_height="56dp" android:background="@null"
+                    android:inputType="numberDecimal" android:digits="0123456789.," android:maxLength="10"
+                    android:selectAllOnFocus="true" android:imeOptions="actionDone" android:importantForAutofill="no"
+                    android:textSize="32sp" android:textStyle="bold" android:textColor="#153D31"/>
+                <TextView android:id="@+id/from" style="@style/Code" android:layout_marginStart="8dp" android:text="@string/kzt"/>
+            </LinearLayout>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="52dp">
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_gravity="center" android:background="#DFE9E3"/>
+                <ImageButton android:id="@+id/swap" android:layout_width="50dp" android:layout_height="50dp"
+                    android:layout_gravity="center" android:background="@drawable/circle"
+                    android:src="@drawable/swap" android:contentDescription="@string/swap"/>
+            </FrameLayout>
+            <TextView style="@style/Label" android:text="@string/receive"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <TextView android:id="@+id/result" android:layout_width="0dp" android:layout_height="52dp"
+                    android:layout_weight="1" android:gravity="center_vertical" android:maxLines="1"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="14sp" app:autoSizeMaxTextSize="34sp"
+                    android:textStyle="bold" android:textColor="#06664E" android:accessibilityLiveRegion="polite"/>
+                <TextView android:id="@+id/to" style="@style/Code" android:layout_marginStart="8dp" android:text="@string/usd"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+            <Button android:id="@+id/small" style="@style/Choice" android:text="@string/small"/>
+            <Button android:id="@+id/medium" style="@style/Choice" android:layout_marginHorizontal="8dp" android:text="@string/medium"/>
+            <Button android:id="@+id/large" style="@style/Choice" android:text="@string/large"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:layout_marginTop="12dp">
+            <TextView android:id="@+id/rate" style="@style/Code" android:textSize="16sp"/>
+            <TextView android:id="@+id/date" style="@style/Label" android:layout_width="0dp" android:layout_weight="1" android:gravity="end"/>
+        </LinearLayout>
+        <Button android:id="@+id/refresh" android:layout_width="match_parent" android:layout_height="62dp"
+            android:layout_marginTop="10dp" android:text="@string/refresh" android:textSize="16sp"
+            app:icon="@drawable/refresh" app:iconGravity="textStart" app:cornerRadius="18dp"/>
+        <TextView style="@style/Label" android:layout_width="match_parent" android:layout_marginTop="8dp"
+            android:gravity="center" android:textSize="12sp" android:text="@string/note"/>
+    </LinearLayout>
+</ScrollView>

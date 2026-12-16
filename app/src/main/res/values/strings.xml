@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Tenge</string>
+    <string name="title">Конвертер валют</string>
+    <string name="currency">Валюта</string>
+    <string name="enter">Отдаю</string>
+    <string name="receive">Получаю</string>
+    <string name="swap">Поменять валюты местами</string>
+    <string name="refresh">Обновить курсы</string>
+    <string name="loading">Обновляю…</string>
+    <string name="failed">Нет связи. Оставлены прежние курсы.</string>
+    <string name="sample">Учебный курс</string>
+    <string name="dated">Курс на %1$s</string>
+    <string name="rate">1 %1$s = %2$s ₸</string>
+    <string name="invalid">Проверьте сумму</string>
+
+    <string name="usd">USD</string>
+    <string name="eur">EUR</string>
+    <string name="rub">RUB</string>
+    <string name="kzt">KZT</string>
+    <string name="note">Справочные данные. Курс банка может отличаться.</string>
+    <string name="small">1 000</string>
+    <string name="medium">5 000</string>
+    <string name="large">10 000</string>
+</resources>
