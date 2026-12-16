@@ -7,14 +7,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
-      - run: unzip -q Projjx-source.zip
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
-      - run: cd Projjx && bash gradlew lintDebug testDebugUnitTest assembleDebug
+      - run: bash gradlew lintDebug testDebugUnitTest assembleDebug
       - uses: actions/upload-artifact@v7
         with:
           name: debug-apk
-          path: Projjx/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
