@@ -1,0 +1,24 @@
+name: Unpack Android Studio Project
+on:
+  push:
+    paths:
+      - '.github/workflows/unpack-project.yml'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Extract Projjx Android Studio files to repo root
+        run: |
+          unzip -q -o Projjx-source.zip -d /tmp/src
+          rm -rf /tmp/src/Projjx/.github/workflows
+          cp -r /tmp/src/Projjx/. .
+          rm -f Projjx-source.zip
+          chmod +x gradlew
+          git config user.name "mahpirsultanuldashev-lab"
+          git config user.email "mahpirsultanuldashev-lab@users.noreply.github.com"
+          git add -A
+          git commit -m "Add full Android Studio project files to repository root"
+          git push origin HEAD:main
